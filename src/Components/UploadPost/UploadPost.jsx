@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 // import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
-import { db, storage, auth } from '../../Firebase/config';
+import { db, auth } from '../../Firebase/config';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import './upload.css';
 import { useNavigate } from 'react-router-dom';
@@ -15,6 +15,35 @@ function UploadPost() {
   const [location, setLacation] = useState('');
   const [description, setDescription] = useState('');
 
+
+  const uploadImageToCloudinary = async () => {
+    const formData = new FormData();
+    formData.append('file', image);
+
+    formData.append(
+      "upload_preset",
+      import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET
+    );
+    const clound_name = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
+    const cloud_preset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
+    console.log(cloud_preset)
+    console.log(clound_name)
+    console.log(image)
+    const response = await fetch(`https://api.cloudinary.com/v1_1/${import.meta.env.VITE_CLOUDINARY_CLOUD_NAME}/image/upload`,
+      {
+        method: 'POST',
+        body: formData
+      });
+
+    if (response.ok) {
+      console.log('image upload successfully to the cloudinary plateform');
+    }
+
+    const data = await response.json();
+    console.log('cloudinary response', data);
+    return data.secure_url;
+  }
+
   const handleSubmission = async (e) => {
     e.preventDefault();
     try {
@@ -27,6 +56,8 @@ function UploadPost() {
         console.log("please login first");
         return;
       }
+
+      const imageUri = await uploadImageToCloudinary();
       // const imageRef = ref(
       //   storage,
       //   `products/${auth.currentUser.uid}/${image.name}`
@@ -39,9 +70,9 @@ function UploadPost() {
         title: title,
         price: price,
         category: category,
-        description, description,
+        description: description,
         location: location,
-        // imageUrl: imageUrl,
+        imageUrl: imageUri,
         userId: auth.currentUser.uid,
         createdAt: serverTimestamp()
       })
