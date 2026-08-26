@@ -1,12 +1,29 @@
-import React from 'react';
-
 import './Header.css';
 import OlxLogo from '../../assets/OlxLogo';
 import Search from '../../assets/Search';
 import Arrow from '../../assets/Arrow';
 import SellButton from '../../assets/SellButton';
 import SellButtonPlus from '../../assets/SellButtonPlus';
+import { useContext } from 'react';
+import { auth } from '../../Firebase/config';
+import { signOut } from 'firebase/auth';
+import { FirebaseContext } from '../../Store/firebaseContext';
+import { useNavigate } from 'react-router-dom';
+
 function Header() {
+  const { user } = useContext(FirebaseContext);
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
+    try {
+      e.preventDefault();
+      await signOut(auth);
+      console.log('Loggout successfull');
+    } catch (error) {
+      console.log('user logout failed');
+    }
+  }
+
   return (
     <div className="headerParentDiv">
       <div className="headerChildDiv">
@@ -34,15 +51,19 @@ function Header() {
           <Arrow></Arrow>
         </div>
         <div className="loginPage">
-          <span>Login</span>
+          {user ?
+            <span onClick={handleSubmit}>Logout</span>
+            :
+            <span onClick={() => navigate("/login", { replace: true })}>Login</span>
+          }
           <hr />
         </div>
 
         <div className="sellMenu">
-          <SellButton></SellButton>
-          <div className="sellMenuContent">
+          <SellButton ></SellButton>
+          <div className="sellMenuContent" >
             <SellButtonPlus></SellButtonPlus>
-            <span>SELL</span>
+            <span onClick={() => navigate('/upload', { replace: true })}>SELL</span>
           </div>
         </div>
       </div>
