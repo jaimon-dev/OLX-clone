@@ -6,11 +6,11 @@ import { useContext } from 'react';
 import { FirebaseContext } from './Store/firebaseContext';
 import Home from './Pages/Home';
 import Upload from './Pages/Upload';
+import ViewPost from './Pages/ViewPost';
 
 function App() {
 
   const { user, loading } = useContext(FirebaseContext);
-  console.log('user is ', user)
   if (loading) {
     return <div>Loading</div>;
   }
@@ -22,6 +22,7 @@ function App() {
         <Route path='/login' element={user ? <Navigate to="/" /> : <Login />} />
         <Route path='/signup' element={user ? <Navigate to="/" /> : <Signup />} />
         <Route path='/upload' element={user ? <Upload /> : <Navigate to="/login" />} />
+        <Route path='/product-details/:productId' element={user ? <ViewPost /> : <Navigate to="/login" />} />
       </Routes >
     </Router >
 

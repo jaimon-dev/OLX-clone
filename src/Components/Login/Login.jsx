@@ -18,7 +18,6 @@ function Login() {
 
     signInWithEmailAndPassword(auth, email, password).then(data => {
       const user = data.user;
-      console.log('logged in successfull', user.uid);
       navigate('/', { replace: true });
 
     }).catch(err => {

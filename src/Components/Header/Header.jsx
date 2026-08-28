@@ -4,13 +4,16 @@ import Search from '../../assets/Search';
 import Arrow from '../../assets/Arrow';
 import SellButton from '../../assets/SellButton';
 import SellButtonPlus from '../../assets/SellButtonPlus';
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 import { auth } from '../../Firebase/config';
 import { signOut } from 'firebase/auth';
 import { FirebaseContext } from '../../Store/firebaseContext';
 import { useNavigate } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 
 function Header() {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
   const { user } = useContext(FirebaseContext);
   const navigate = useNavigate();
 
@@ -18,10 +21,20 @@ function Header() {
     try {
       e.preventDefault();
       await signOut(auth);
-      console.log('Loggout successfull');
     } catch (error) {
       console.log('user logout failed');
     }
+  }
+
+  const handleSearch = ()=>{
+    if(!searchTerm.trim()){
+      searchParams.delete('search');
+      setSearchParams(searchTerm);
+      return;
+    }
+    setSearchParams({
+      search: searchTerm.trim()
+    });
   }
 
   return (
@@ -38,11 +51,18 @@ function Header() {
         <div className="productSearch">
           <div className="input">
             <input
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              onKeyDown={(e)=>{
+                if(e.key == 'Enter'){
+                  handleSearch();
+                }
+              }}
               type="text"
               placeholder="Find car,mobile phone and more..."
             />
           </div>
-          <div className="searchAction">
+          <div className="searchAction" onClick={handleSearch}>
             <Search color="#ffffff"></Search>
           </div>
         </div>

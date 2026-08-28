@@ -1,6 +1,6 @@
 .moreView {
-  margin: 16px 16px 24px;
-  padding: 16px 16px 32px;
+  margin: 16px;
+  padding: 20px;
   background-color: #ebeeef;
   border-radius: 4px;
 }
@@ -9,79 +9,173 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 100%;
+  margin-bottom: 20px;
 }
+
 .heading :first-child {
   font-size: 24px;
+  font-weight: 500;
   color: #002f34;
 }
 
 .heading :last-child {
   font-size: 14px;
+  font-weight: 600;
   color: #002f34;
-}
-
-.recommendations .cards {
-  display: flex;
-}
-
-.moreView .cards {
-  white-space: nowrap;
-  overflow-x: scroll;
-  overflow-y: hidden;
-}
-
-.card {
-  margin-right: 15px;
-  padding: 13px;
-  max-width: 222px;
-  width: 222px;
-  height: 270px;
-  display: inline-block;
   cursor: pointer;
 }
 
-.card .favorite {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
+
+/* =========================
+   PRODUCTS GRID
+========================= */
+
+.moreView .cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
 }
 
+
+/* =========================
+   PRODUCT CARD
+========================= */
+
+.card {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid #d9dfe0;
+  border-radius: 4px;
+
+  min-width: 0;
+  overflow: hidden;
+
+  cursor: pointer;
+
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================
+   IMAGE
+========================= */
+
 .card .image {
+  position: relative;
+
+  width: 100%;
+  height: 200px;
+
   display: flex;
   justify-content: center;
   align-items: center;
+
+  background-color: #f2f4f5;
+
+  overflow: hidden;
 }
 
 .card .image img {
-  height: 100px;
-  max-width: 100%;
-  max-height: 100%;
-  min-height: 100%;
-  text-align: center;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
 }
+
+
+/* =========================
+   HEART
+========================= */
+
+.card .favorite {
+  position: absolute;
+
+  top: 12px;
+  right: 12px;
+
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: rgba(255, 255, 255, 0.9);
+
+  border-radius: 50%;
+
+  z-index: 2;
+}
+
+
+/* =========================
+   CONTENT
+========================= */
+
+.card .content {
+  padding: 14px 14px 8px;
+}
+
 .card .content .rate {
-  margin-top: 10px;
-  font-size: larger;
-  font-weight: bold;
+  margin: 0 0 8px;
+
+  font-size: 20px;
+  font-weight: 700;
+
+  color: #002f34;
 }
-.card .content .kilometer {
-  font-size: medium;
-}
+
 .card .content .name {
-  font-size: small;
+  margin: 0 0 8px;
+
+  font-size: 16px;
+  font-weight: 500;
+
+  color: #002f34;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+
+.card .content .category {
+  margin: 0 0 6px;
+
+  font-size: 13px;
+
+  color: #6c7a7c;
+
+  text-transform: capitalize;
+}
+
+.card .content .location {
+  margin: 0;
+
+  font-size: 13px;
+
+  color: #6c7a7c;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* =========================
+   DATE
+========================= */
+
 .card .date {
   display: flex;
   justify-content: flex-end;
-  font-size: small;
-}
 
-.recommendations {
-  margin: 16px 16px 24px;
-}
+  padding: 8px 14px 14px;
 
-.recommendations .heading span {
-  font-size: 24px;
-  color: #002f34;
+  font-size: 11px;
+
+  color: #6c7a7c;
 }

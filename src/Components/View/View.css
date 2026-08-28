@@ -4,10 +4,12 @@
 }
 .viewParentDiv .imageShowDiv {
   padding: 16px;
-  width: 70vw;
+  width: 60vw;
 }
 .viewParentDiv .imageShowDiv img {
-  width: 65vw;
+  width: 55vw;
+  padding-left: 50PX;
+  border-radius:200PX;
   height: 85vh;
 }
 
